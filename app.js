@@ -23,7 +23,7 @@ function init(){
  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>go(b.dataset.page));
  document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>go(b.dataset.goto));
  $("addProductOpen").onclick=openProduct;
- $("productForm").addEventListener("submit",saveProduct);
+ $("saveProduct").addEventListener("click",saveProduct);
  $("closeProductDialog").onclick=()=>$("productDialog").close();
  $("recordSale").onclick=recordSale;
  $("recordExpense").onclick=recordExpense;
