@@ -23,9 +23,7 @@ function init(){
  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>go(b.dataset.page));
  document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>go(b.dataset.goto));
  $("addProductOpen").onclick=openProduct;
- $("saveProduct").onclick=null;
-$("saveProduct").addEventListener("click",saveProduct);
- 
+ $("productSaveButton").onclick = handleSaveProduct;
  $("closeProductDialog").onclick=()=>$("productDialog").close();
  $("recordSale").onclick=recordSale;
  $("recordExpense").onclick=recordExpense;
@@ -51,7 +49,7 @@ function renderProducts(){const q=($("productSearch").value||"").toLowerCase();c
 
 function openProduct(id){editingId=id||null;const p=state.products.find(x=>x.id===id);$("productDialogTitle").textContent=p?tr("Edit product","వస్తువును మార్చండి"):tr("Add product","వస్తువును చేర్చండి");$("pName").value=p?.name||"";$("pPrice").value=p?.price??"";$("pCost").value=p?.cost??0;$("pStock").value=p?.stock??0;$("pLow").value=p?.low??3;$("productDialog").showModal()}
 
-function saveProduct(e){e.preventDefault();const name=$("pName").value.trim(),price=Number($("pPrice").value),cost=Number($("pCost").value),stock=Number($("pStock").value),low=Number($("pLow").value);if(!name||$("pPrice").value===""||![price,cost,stock,low].every(Number.isFinite)||price<0||cost<0||stock<0||low<0){toast(tr("Check the product details.","వస్తువు వివరాలను తనిఖీ చేయండి."));return}if(editingId){const p=state.products.find(x=>x.id===editingId);Object.assign(p,{name,price,cost,stock,low})}else state.products.push({id:uid(),name,price,cost,stock,low});$("productDialog").close();save();toast(tr("Product saved.","వస్తువు సేవ్ అయింది."))}
+function handleSaveProduct(e){e.preventDefault();const name=$("pName").value.trim(),price=Number($("pPrice").value),cost=Number($("pCost").value),stock=Number($("pStock").value),low=Number($("pLow").value);if(!name||$("pPrice").value===""||![price,cost,stock,low].every(Number.isFinite)||price<0||cost<0||stock<0||low<0){toast(tr("Check the product details.","వస్తువు వివరాలను తనిఖీ చేయండి."));return}if(editingId){const p=state.products.find(x=>x.id===editingId);Object.assign(p,{name,price,cost,stock,low})}else state.products.push({id:uid(),name,price,cost,stock,low});$("productDialog").close();save();toast(tr("Product saved.","వస్తువు సేవ్ అయింది."))}
 
 function deleteProduct(id){if(!confirm(tr("Delete this product? Existing sales will remain.","ఈ వస్తువును తొలగించాలా? పాత అమ్మకాలు అలాగే ఉంటాయి.")))return;state.products=state.products.filter(p=>p.id!==id);save()}
 
