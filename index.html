@@ -83,12 +83,39 @@
 </main>
 
 <dialog id="productDialog">
-  <form id="productForm" class="dialogform">
-    <div class="dialoghead"><h2 id="productDialogTitle">Add product</h2><button class="iconbtn" type="button" id="closeProductDialog" aria-label="Close">×</button></div>
-    <label for="pName" data-en="Product name" data-te="వస్తువు పేరు">Product name</label><input id="pName" required maxlength="70" placeholder="e.g. Rice 1kg">
-    <div class="two"><div><label for="pPrice" data-en="Selling price (₹)" data-te="అమ్మకపు ధర (₹)">Selling price (₹)</label><input id="pPrice" type="number" min="0" step="0.01" required></div><div><label for="pCost" data-en="Cost price (₹)" data-te="కొనుగోలు ధర (₹)">Cost price (₹)</label><input id="pCost" type="number" min="0" step="0.01" value="0"></div></div>
-    <div class="two"><div><label for="pStock" data-en="Opening stock" data-te="ప్రస్తుత నిల్వ">Opening stock</label><input id="pStock" type="number" min="0" step="1" required value="0"></div><div><label for="pLow" data-en="Low-stock alert at" data-te="తక్కువ నిల్వ హెచ్చరిక">Low-stock alert at</label><input id="pLow" type="number" min="0" step="1" value="3"></div></div>
+  <div class="dialogform">
+    <div class="dialoghead">
+      <h2 id="productDialogTitle">Add product</h2>
+      <button class="iconbtn" type="button" id="closeProductDialog">×</button>
+    </div>
+
+    <label for="pName">Product name</label>
+    <input id="pName" required maxlength="70" placeholder="e.g. Rice 1kg">
+
+    <div class="two">
+      <div>
+        <label for="pPrice">Selling price (₹)</label>
+        <input id="pPrice" type="number" min="0" step="0.01" required>
+      </div>
+      <div>
+        <label for="pCost">Cost price (₹)</label>
+        <input id="pCost" type="number" min="0" step="0.01" value="0">
+      </div>
+    </div>
+
+    <div class="two">
+      <div>
+        <label for="pStock">Opening stock</label>
+        <input id="pStock" type="number" min="0" step="1" value="0">
+      </div>
+      <div>
+        <label for="pLow">Low-stock alert at</label>
+        <input id="pLow" type="number" min="0" step="1" value="3">
+      </div>
+    </div>
+
     <button id="saveProduct" class="primary full" type="button" onclick="saveProduct(event)">Save product</button>
+  </div>
 </dialog>
 <input id="restoreFile" type="file" accept="application/json,.json" hidden>
 <div id="toast" role="status" aria-live="polite"></div>
