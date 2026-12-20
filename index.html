@@ -1,125 +1,152 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f7f8fc">
-<meta name="description" content="Simple offline-first retail business manager">
-<link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BUSINESS OS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#f4f6f8;color:#20242b;font-family:Arial,sans-serif}
+main{max-width:650px;margin:auto}
+h1{font-size:26px;margin-bottom:5px}
+.sub{color:#68717d;margin-top:0}
+.card{background:white;padding:18px;border-radius:14px;margin:18px 0;box-shadow:0 2px 12px #0000000b}
+input,button{width:100%;padding:14px;margin:7px 0;border-radius:9px;font-size:16px}
+input{border:1px solid #d8dde3;background:white}
+button{border:0;background:#20242b;color:white;font-weight:bold}
+.product{padding:13px 0;border-bottom:1px solid #eee}
+.product:last-child{border:0}
+.delete{background:#fff0f0;color:#b42318;width:auto;padding:8px 13px}
+.price{color:#16734a;font-weight:bold}
+#message{min-height:20px;color:#16734a}
+</style>
 </head>
 <body>
-<header class="topbar">
-  <div class="brand"><div class="brandmark">B</div><div><strong>BUSINESS OS</strong><small id="shopLabel">Your shop, organised.</small></div></div>
-  <div class="head-actions"><span id="offlinePill" class="pill">● Offline ready</span><button id="langBtn" class="smallbtn" aria-label="Change language">తెలుగు</button></div>
-</header>
 <main>
-  <section id="setup" class="panel setup hidden">
-    <div class="eyebrow">WELCOME</div><h1 id="setupTitle">Set up your shop</h1>
-    <p id="setupDesc" class="muted">Start with your shop name. You can change it later.</p>
-    <label id="shopNameLabel" for="shopName">Shop name</label><input id="shopName" maxlength="50" placeholder="e.g. Sri Lakshmi Stores">
-    <button id="saveShop" class="primary full">Get started</button>
-  </section>
+<h1>BUSINESS OS</h1>
+<p class="sub">Your shop. Your business. One place.</p>
 
-  <section id="app" class="hidden">
-    <nav class="tabs" aria-label="Main navigation">
-      <button class="tab active" data-page="home">⌂ <span data-en="Home" data-te="హోమ్">Home</span></button>
-      <button class="tab" data-page="products">▦ <span data-en="Products" data-te="వస్తువులు">Products</span></button>
-      <button class="tab" data-page="sales">＋ <span data-en="Sales" data-te="అమ్మకాలు">Sales</span></button>
-      <button class="tab" data-page="expenses">↘ <span data-en="Expenses" data-te="ఖర్చులు">Expenses</span></button>
-    </nav>
+<section class="card">
+<h2>Add product</h2>
+<input id="name" placeholder="Product name">
+<input id="price" type="number" min="0" step="0.01" placeholder="Selling price">
+<input id="cost" type="number" min="0" step="0.01" placeholder="Purchase cost">
+<input id="stock" type="number" min="0" step="1" placeholder="Stock quantity">
+<button id="save">Save product</button>
+<p id="message" role="status"></p>
+</section>
 
-    <section id="page-home" class="page">
-      <div class="welcome"><div><div class="eyebrow" data-en="OVERVIEW" data-te="సారాంశం">OVERVIEW</div><h1 id="helloTitle">Good day 👋</h1><p class="muted" id="todayLabel"></p></div><div class="avatar">B</div></div>
-      <div class="stats">
-        <article class="stat"><span data-en="Today's sales" data-te="ఈరోజు అమ్మకాలు">Today's sales</span><strong id="todaySales">₹0</strong><small data-en="Recorded sales" data-te="నమోదైన అమ్మకాలు">Recorded sales</small></article>
-        <article class="stat"><span data-en="Expenses" data-te="ఖర్చులు">Expenses</span><strong id="todayExpenses">₹0</strong><small data-en="Recorded today" data-te="ఈరోజు నమోదు">Recorded today</small></article>
-        <article class="stat"><span data-en="Products" data-te="వస్తువులు">Products</span><strong id="productCount">0</strong><small data-en="In your catalogue" data-te="మీ జాబితాలో">In your catalogue</small></article>
-        <article class="stat"><span data-en="Low stock" data-te="తక్కువ నిల్వ">Low stock</span><strong id="lowStock">0</strong><small data-en="At or below threshold" data-te="కనిష్ట స్థాయి లేదా తక్కువ">At or below threshold</small></article>
-      </div>
-      <div class="section-head"><h2 data-en="Quick actions" data-te="త్వరిత చర్యలు">Quick actions</h2></div>
-      <div class="quick-grid">
-        <button class="quick" data-goto="products"><span>＋</span><b data-en="Add product" data-te="వస్తువు చేర్చండి">Add product</b></button>
-        <button class="quick" data-goto="sales"><span>₹</span><b data-en="Record sale" data-te="అమ్మకం నమోదు">Record sale</b></button>
-        <button class="quick" data-goto="expenses"><span>↘</span><b data-en="Add expense" data-te="ఖర్చు నమోదు">Add expense</b></button>
-        <button class="quick" id="backupQuick"><span>⇩</span><b data-en="Backup data" data-te="బ్యాకప్">Backup data</b></button>
-      </div>
-      <div class="section-head"><h2 data-en="Recent activity" data-te="ఇటీవలి కార్యకలాపాలు">Recent activity</h2></div>
-      <div id="recentList" class="list empty">No activity yet.</div>
-      <div class="note"><b data-en="Your data stays on this device" data-te="మీ డేటా ఈ పరికరంలోనే ఉంటుంది">Your data stays on this device</b><p data-en="This version stores records locally. Export a backup regularly. Cloud sync will arrive in a later release." data-te="ఈ వెర్షన్ డేటాను పరికరంలో నిల్వ చేస్తుంది. తరచుగా బ్యాకప్ తీసుకోండి. క్లౌడ్ సింక్ తర్వాతి వెర్షన్‌లో వస్తుంది.">This version stores records locally. Export a backup regularly. Cloud sync will arrive in a later release.</p></div>
-    </section>
-
-    <section id="page-products" class="page hidden">
-      <div class="section-head"><div><div class="eyebrow" data-en="CATALOGUE" data-te="వస్తువుల జాబితా">CATALOGUE</div><h1 data-en="Products" data-te="వస్తువులు">Products</h1></div><button id="addProductOpen" class="primary">＋ <span data-en="Add" data-te="చేర్చు">Add</span></button></div>
-      <input id="productSearch" class="search" placeholder="Search products…" data-placeholder-en="Search products…" data-placeholder-te="వస్తువులను వెతకండి…">
-      <div id="productsList" class="list empty">No products yet. Add your first product.</div>
-    </section>
-
-    <section id="page-sales" class="page hidden">
-      <div class="eyebrow" data-en="TRANSACTIONS" data-te="లావాదేవీలు">TRANSACTIONS</div><h1 data-en="Record a sale" data-te="అమ్మకం నమోదు">Record a sale</h1>
-      <div class="panel form">
-        <label for="saleProduct" data-en="Product" data-te="వస్తువు">Product</label><select id="saleProduct"></select>
-        <div class="two"><div><label for="saleQty" data-en="Quantity" data-te="పరిమాణం">Quantity</label><input id="saleQty" type="number" min="1" step="1" value="1"></div><div><label for="salePrice" data-en="Unit price (₹)" data-te="ఒక్కటి ధర (₹)">Unit price (₹)</label><input id="salePrice" type="number" min="0" step="0.01" placeholder="0.00"></div></div>
-        <label for="salePayment" data-en="Payment method" data-te="చెల్లింపు విధానం">Payment method</label><select id="salePayment"><option value="Cash">Cash / నగదు</option><option value="UPI">UPI</option><option value="Card">Card</option><option value="Other">Other</option></select>
-        <div class="totalrow"><span data-en="Sale total" data-te="మొత్తం అమ్మకం">Sale total</span><strong id="saleTotal">₹0.00</strong></div>
-        <button id="recordSale" class="primary full" data-en="Record sale" data-te="అమ్మకం నమోదు చేయండి">Record sale</button>
-        <p class="hint" data-en="Stock is reduced when you record the sale." data-te="అమ్మకం నమోదు చేసినప్పుడు నిల్వ తగ్గుతుంది.">Stock is reduced when you record the sale.</p>
-      </div>
-      <div class="section-head"><h2 data-en="Recent sales" data-te="ఇటీవలి అమ్మకాలు">Recent sales</h2></div><div id="salesList" class="list empty">No sales yet.</div>
-    </section>
-
-    <section id="page-expenses" class="page hidden">
-      <div class="eyebrow" data-en="OUTGOINGS" data-te="ఖర్చులు">OUTGOINGS</div><h1 data-en="Expenses" data-te="ఖర్చులు">Expenses</h1>
-      <div class="panel form">
-        <label for="expenseTitle" data-en="Expense description" data-te="ఖర్చు వివరాలు">Expense description</label><input id="expenseTitle" maxlength="80" placeholder="e.g. Shop electricity">
-        <label for="expenseAmount" data-en="Amount (₹)" data-te="మొత్తం (₹)">Amount (₹)</label><input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="0.00">
-        <button id="recordExpense" class="primary full" data-en="Save expense" data-te="ఖర్చు సేవ్ చేయండి">Save expense</button>
-      </div>
-      <div class="section-head"><h2 data-en="Recent expenses" data-te="ఇటీవలి ఖర్చులు">Recent expenses</h2></div><div id="expensesList" class="list empty">No expenses yet.</div>
-    </section>
-  </section>
+<section class="card">
+<h2>My products</h2>
+<p id="count">0 products</p>
+<div id="products">No products saved yet.</div>
+</section>
 </main>
 
-<dialog id="productDialog">
-  <div class="dialogform">
-    <div class="dialoghead">
-      <h2 id="productDialogTitle">Add product</h2>
-      <button class="iconbtn" type="button" id="closeProductDialog">×</button>
-    </div>
+<script>
+(function(){
+ const KEY="business_os_products_v1";
+ const $=id=>document.getElementById(id);
+ let products=[];
 
-    <label for="pName">Product name</label>
-    <input id="pName" required maxlength="70" placeholder="e.g. Rice 1kg">
+ try{
+   products=JSON.parse(localStorage.getItem(KEY)||"[]");
+   if(!Array.isArray(products)) products=[];
+ }catch(error){products=[];}
 
-    <div class="two">
-      <div>
-        <label for="pPrice">Selling price (₹)</label>
-        <input id="pPrice" type="number" min="0" step="0.01" required>
-      </div>
-      <div>
-        <label for="pCost">Cost price (₹)</label>
-        <input id="pCost" type="number" min="0" step="0.01" value="0">
-      </div>
-    </div>
+ function render(){
+   $("count").textContent=products.length+" products";
+   $("products").replaceChildren();
 
-    <div class="two">
-      <div>
-        <label for="pStock">Opening stock</label>
-        <input id="pStock" type="number" min="0" step="1" value="0">
-      </div>
-      <div>
-        <label for="pLow">Low-stock alert at</label>
-        <input id="pLow" type="number" min="0" step="1" value="3">
-      </div>
-    </div>
+   if(products.length===0){
+     $("products").textContent="No products saved yet.";
+     return;
+   }
 
-    <button id="productSaveButton" class="primary full" type="button" >Save product</button>
-  </div>
-</dialog>
-<input id="restoreFile" type="file" accept="application/json,.json" hidden>
-<div id="toast" role="status" aria-live="polite"></div>
-<footer><button id="exportBtn">⇩ <span data-en="Export backup" data-te="బ్యాకప్ ఎగుమతి">Export backup</span></button><button id="importBtn">⇧ <span data-en="Restore backup" data-te="బ్యాకప్ పునరుద్ధరణ">Restore backup</span></button></footer>
-<script src="app.js"></script>
+   products.forEach((p,index)=>{
+     const item=document.createElement("div");
+     item.className="product";
+
+     const title=document.createElement("strong");
+     title.textContent=p.name;
+
+     const details=document.createElement("p");
+     details.textContent="Stock: "+p.stock+" | Cost: "+p.cost;
+
+     const price=document.createElement("p");
+     price.className="price";
+     price.textContent="Selling price: "+p.price;
+
+     const del=document.createElement("button");
+     del.className="delete";
+     del.textContent="Delete";
+     del.addEventListener("click",()=>removeProduct(index));
+
+     item.append(title,details,price,del);
+     $("products").append(item);
+   });
+ }
+
+ function saveProduct(){
+   const name=$("name").value.trim();
+   const price=$("price").value;
+   const cost=$("cost").value;
+   const stock=$("stock").value;
+
+   if(!name||price===""||cost===""||stock===""){
+     $("message").textContent="Please fill in all fields.";
+     return;
+   }
+
+   const p={
+     id:Date.now(),
+     name:name,
+     price:Number(price),
+     cost:Number(cost),
+     stock:Number(stock)
+   };
+
+   if(![p.price,p.cost,p.stock].every(Number.isFinite)||
+      p.price<0||p.cost<0||p.stock<0){
+     $("message").textContent="Please enter valid numbers.";
+     return;
+   }
+
+   products.push(p);
+
+   try{
+     localStorage.setItem(KEY,JSON.stringify(products));
+   }catch(error){
+     products.pop();
+     $("message").textContent="Storage failed. Please check browser storage.";
+     return;
+   }
+
+   $("name").value="";
+   $("price").value="";
+   $("cost").value="";
+   $("stock").value="";
+   $("message").textContent="Product saved successfully!";
+   render();
+ }
+
+ function removeProduct(index){
+   const old=products[index];
+   products.splice(index,1);
+   try{
+     localStorage.setItem(KEY,JSON.stringify(products));
+     $("message").textContent="Product deleted.";
+     render();
+   }catch(error){
+     products.splice(index,0,old);
+     $("message").textContent="Could not delete product.";
+   }
+ }
+
+ $("save").addEventListener("click",saveProduct);
+ render();
+})();
+</script>
 </body>
 </html>
